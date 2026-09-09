@@ -69,5 +69,7 @@ neither — the same number of bytes written within the same filesystem tick —
 would slip past it. This is documented rather than hidden; upgrading to a
 content hash is on the list.
 
-There is also **no lock between processes**. Running two `berrywiki serve`
-instances against one wiki is not currently safe.
+A second `berrywiki serve` against the same wiki is no longer a hazard: the
+writer lock refuses it and names the process holding the wiki. The fingerprint
+above is what still guards against a writer the lock cannot see — your own
+editor, a script, or `git` writing into the clone directly.

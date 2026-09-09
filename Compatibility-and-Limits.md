@@ -35,16 +35,22 @@ design may be right — it is not yet *shown* to be right.
 | | |
 |---|---|
 | Moving a page that has children | Not implemented. It is a cascade over descendants plus inbound link rewriting. |
-| In-app commit / push / conflict resolution | The sync engine exists; the conflict experience does not. Use git. |
+| In-app conflict *resolution* | Conflicts are detected and shown; resolving one is still done in git. Commit, fetch, fast-forward and push do work in-app. |
 | Editing a `--github` mirror | Read-only. The editor works against a local folder. |
-| CherryTree / Zim import | Not started. |
+| Zim import | Not started. CherryTree `.ctd` import works; `.ctb`, `.ctz` and `.ctx` are refused by name rather than half-handled. |
 | Packaging, proofs | Not started. There are **no proofs** despite the intent to have them. |
 
 ## Concurrency
 
-There is **no lock between processes**. Two `berrywiki serve` instances against
-one wiki, or a serve process alongside a CLI write, can interleave. The
-stale-write guard narrows the window but does not close it. Run one at a time.
+There **is** now a lock between processes: one clone has at most one BerryWiki
+writer at a time, enforced by an OS advisory lock held by `serve` for its
+lifetime and by a CLI mutation for its duration. A second writer is refused and
+told who holds the wiki. The operating system releases the lock however the
+holder exits, so there is no stale lock to clear.
+
+What it does **not** cover is anything that is not BerryWiki. Your own editor,
+a script, or a `git` command writing into the same clone is not a participant
+in the lock, and the stale-write guard narrows that window without closing it.
 
 ## The stale-write blind spot
 

@@ -6,5 +6,6 @@
 - [Editing](Editing)
   - [Drafts and Stale Writes](Editing--Drafts-and-Stale-Writes)
 - [Architecture](Architecture)
+- [Decisions](Decisions)
 - [Compatibility and Limits](Compatibility-and-Limits)
 - [Roadmap](Roadmap)

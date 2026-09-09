@@ -29,7 +29,8 @@ diagnostics and a generated `_Sidebar.md` that GitHub renders natively.
 - [Getting Started](Getting-Started) — install it and point it at a wiki.
 - [Page Format](Page-Format) — what the hidden metadata block does.
 - [Editing](Editing) — the zero-JavaScript editor, Save vs Save-draft.
-- [Architecture](Architecture) — the eleven crates and why they are split.
+- [Architecture](Architecture) — the thirteen crates and why they are split.
+- [Decisions](Decisions) — the sixteen ADRs, and which two are still open.
 - [Compatibility and Limits](Compatibility-and-Limits) — **read this before
   trusting it with anything important.**
 - [Roadmap](Roadmap) — what is built, what is not.
