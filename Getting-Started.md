@@ -32,8 +32,13 @@ git clone https://github.com/OWNER/REPO.wiki.git my-wiki
 berrywiki serve my-wiki
 ```
 
-Open <http://127.0.0.1:8080>. You get three panes: the page tree, the page
+Open <http://127.0.0.1:23779>. You get three panes: the page tree, the page
 itself, and an outline with backlinks.
+
+That port is the default and is deliberate: 23779 sits in an IANA-unassigned
+block, well away from the 8080/3000-class ports that collide with everything
+else you have running. BerryWiki listens on TCP only, loopback by default.
+`--addr host:port` moves it.
 
 To try it without touching a real wiki, the repository ships a fixture
 notebook:
@@ -112,13 +117,25 @@ drawn where it is.
 
 ## Publishing your changes
 
-BerryWiki writes to your working copy. Committing and pushing is still yours to
-do:
+A local folder that is a git working tree is served with **commit-on-save**:
+every save is one commit, the regenerated sidebar included. That is the
+default, so you do not need to commit by hand on top of it — and should not,
+or you will be committing over commits BerryWiki has already made.
+
+Pushing stays separate and explicit. The `/changes` page offers fetch,
+fast-forward and push — never a merge, never a force. A history that has
+diverged is reported rather than reconciled behind your back.
 
 ```sh
-cd my-wiki
-git add -A && git commit -m "Notes from today" && git push
+berrywiki serve my-wiki --author "Ada Lovelace <ada@example.org>"
+berrywiki serve my-wiki --no-commit
 ```
 
-In-app commit and push exist in the sync engine but the conflict experience is
-not finished — see [Roadmap](Roadmap).
+`--author` sets the commit identity; without it BerryWiki uses the git config
+of the clone. `--no-commit` serves the folder without touching git at all, if
+you would rather commit by hand — and a folder that is *not* a git working tree
+falls back to that automatically, with a warning.
+
+What is still missing is the resolving of a conflict once one exists: it is
+detected and shown, on one `/conflicts` page for the whole wiki, but you finish
+the job in git. See [Roadmap](Roadmap).

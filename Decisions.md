@@ -14,12 +14,17 @@ archived: false
 Every choice that was hard enough to argue about is written down as an ADR in
 `docs/decisions/`. This page is the index; those files are authoritative.
 
-Fourteen of the sixteen are accepted. The two that are still *Proposed* are
-waiting on the same thing — a live GitHub Wiki spike that has not been run.
-They are provisional rather than unimplemented: the code already follows both,
-and the spike exists to confirm or overturn what it follows. The `--`
-hierarchy separator in page filenames is ADR-0001's provisional answer, and the
-token-through-the-environment mirror is ADR-0002's. If the spike contradicts
+Fourteen of the sixteen are accepted. The two still *Proposed* wait on the same
+missing evidence — nobody has yet exercised a real GitHub wiki — though on
+different halves of it. ADR-0001 wants the rendering spike: does the native
+GitHub wiki reader present pages the way the flat `--`-separated filename
+scheme assumes? ADR-0002 wants a credentialled clone and push against a
+disposable wiki.
+
+They are provisional rather than unimplemented. The code already follows both:
+page filenames use the `--` scheme with the id chain as the hierarchy of
+record, and the GitHub adapter takes its token from `BERRYWIKI_GITHUB_TOKEN`
+rather than from a clone URL that could be logged. If the evidence contradicts
 either, the code changes with the ADR.
 
 | ADR | Decision | Status |
