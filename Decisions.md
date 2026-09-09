@@ -15,8 +15,12 @@ Every choice that was hard enough to argue about is written down as an ADR in
 `docs/decisions/`. This page is the index; those files are authoritative.
 
 Fourteen of the sixteen are accepted. The two that are still *Proposed* are
-waiting on the same thing — a live GitHub Wiki spike that has not been run —
-and nothing in the codebase assumes an answer to either.
+waiting on the same thing — a live GitHub Wiki spike that has not been run.
+They are provisional rather than unimplemented: the code already follows both,
+and the spike exists to confirm or overturn what it follows. The `--`
+hierarchy separator in page filenames is ADR-0001's provisional answer, and the
+token-through-the-environment mirror is ADR-0002's. If the spike contradicts
+either, the code changes with the ADR.
 
 | ADR | Decision | Status |
 |---|---|---|

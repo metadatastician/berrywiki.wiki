@@ -39,8 +39,9 @@ the summary; that file is authoritative.
 ## Next
 
 - **Conflict handling** — classifying a conflict and presenting it per page.
-  The engine can already produce one; the experience of resolving it is
-  missing.
+  A conflict is already detected and rendered on a single `/conflicts` page for
+  the whole wiki; what is missing is the per-page view and the experience of
+  resolving one without dropping to git.
 - **Subtree move** — validate, compute every descendant rename, rewrite inbound
   links, regenerate the sidebar, all as one commit that never half-applies.
 - **The live GitHub spikes** — see [Compatibility and Limits](Compatibility-and-Limits).

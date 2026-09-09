@@ -35,7 +35,7 @@ design may be right — it is not yet *shown* to be right.
 | | |
 |---|---|
 | Moving a page that has children | Not implemented. It is a cascade over descendants plus inbound link rewriting. |
-| In-app conflict *resolution* | Conflicts are detected and shown; resolving one is still done in git. Commit, fetch, fast-forward and push do work in-app. |
+| In-app conflict *resolution* | A conflict is detected and shown on one `/conflicts` page for the whole wiki; it is not yet classified or presented per page, and resolving one is still done in git. Commit, fetch, fast-forward and push do work in-app. |
 | Editing a `--github` mirror | Read-only. The editor works against a local folder. |
 | Zim import | Not started. CherryTree `.ctd` import works; `.ctb`, `.ctz` and `.ctx` are refused by name rather than half-handled. |
 | Packaging, proofs | Not started. There are **no proofs** despite the intent to have them. |
