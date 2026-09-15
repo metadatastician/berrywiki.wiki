@@ -23,12 +23,23 @@ BerryWiki's design rests on several things being true of GitHub.com Wikis:
 - wiki filenames map to page titles the way the flat `--` scheme assumes;
 - a fine-grained personal access token can clone and push `<repo>.wiki.git`.
 
-**None of these has been tested against a live GitHub wiki.** They are recorded
-in `docs/compatibility/github-wiki.adoc` as a hypothesis list, and the spikes
-that would confirm them are credential-gated work that has not been done.
+**Three of these four were confirmed on 2026-09-15**, by publishing this wiki
+to GitHub and reading the rendered pages back:
 
-This page exists because that is worth saying plainly rather than burying. The
-design may be right — it is not yet *shown* to be right.
+| Assumption | Status |
+|---|---|
+| HTML comments are stripped from rendered output | **Confirmed.** Neither `<!-- berrywiki` nor `archived: false` appears anywhere in the raw HTML of three sampled pages. |
+| `_Sidebar.md` is rendered as navigation on every page | **Confirmed.** The generated *Notebook* sidebar appears on non-`Home` pages, not just the landing page. |
+| Filenames map to titles the way the flat `--` scheme assumes | **Confirmed.** `Editing--Attachments` renders as *Attachments*, nested under *Editing*. |
+| A fine-grained token can clone and push `<repo>.wiki.git` | **Still unverified.** This wiki is pushed over SSH. The token path in ADR-0002 has not been exercised. |
+
+The check carried its own positive control: the string `0197a1c0-0000-7000-8000`
+*is* present in the raw HTML of the Attachments page, because that page quotes
+an id in its body text as an example. So the search was capable of finding the
+metadata had it leaked — it found the deliberate occurrence and no others.
+
+The remaining row is not a formality. Until the token path is exercised, the
+authentication design is a plan, not a result.
 
 ## What is not implemented
 

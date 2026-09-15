@@ -58,10 +58,14 @@ by hand in ADR-0012.
 
 These are the gaps that matter, stated plainly rather than buried:
 
-- **No live GitHub wiki has ever been exercised.** Every assumption BerryWiki
-  makes about GitHub.com Wikis — comment stripping, `_Sidebar.md` rendering,
-  the filename-to-title mapping, token-authenticated clone and push — remains a
-  hypothesis. See [Compatibility and Limits](Compatibility-and-Limits).
+- **Token-authenticated clone and push has never been exercised.** This wiki
+  is pushed over SSH, so ADR-0002's token path remains a plan. (The other three
+  GitHub assumptions — comment stripping, `_Sidebar.md` rendering on every
+  page, and the `--` filename-to-title mapping — *were* confirmed on
+  2026-09-15 by publishing this wiki and reading the rendered HTML back. See
+  [Compatibility and Limits](Compatibility-and-Limits) for the evidence and its
+  positive control. `docs/AFFIRMATION.adoc` predates that check and still
+  records all four as unverified.)
 - **The declared minimum supported Rust version has never been built.**
   `Cargo.toml` declares `rust-version = "1.89"` and CI carries a `1.89.0`
   matrix leg, but no green run on that leg is cited here. Treat 1.89 as
