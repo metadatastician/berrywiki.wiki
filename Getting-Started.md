@@ -12,7 +12,7 @@ archived: false
 
 ## Install
 
-You need Rust 1.85 or newer. Nothing else — no Node, no database, no container
+You need Rust 1.89 or newer. Nothing else — no Node, no database, no container
 runtime.
 
 ```sh

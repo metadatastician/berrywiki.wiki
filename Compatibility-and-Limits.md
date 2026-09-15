@@ -34,8 +34,7 @@ design may be right — it is not yet *shown* to be right.
 
 | | |
 |---|---|
-| Moving a page that has children | Not implemented. It is a cascade over descendants plus inbound link rewriting. |
-| In-app conflict *resolution* | A conflict is detected and shown on one `/conflicts` page for the whole wiki; it is not yet classified or presented per page, and resolving one is still done in git. Commit, fetch, fast-forward and push do work in-app. |
+| In-app conflict *resolution* of bodies and metadata | Conflicts *are* detected, classified into seven kinds and presented per page with ancestor, ours and theirs. A sidebar-only clash is concluded in-app by regeneration. But BerryWiki will not merge two page bodies or two metadata blocks for you — those you finish in git. Commit, fetch, fast-forward and push all work in-app. See [Syncing and Conflicts](Syncing-and-Conflicts). |
 | Editing a `--github` mirror | Read-only. The editor works against a local folder. |
 | Zim import | Not started. CherryTree `.ctd` import works; `.ctb`, `.ctz` and `.ctx` are refused by name rather than half-handled. |
 | Packaging, proofs | Not started. There are **no proofs** despite the intent to have them. |

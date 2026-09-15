@@ -64,9 +64,13 @@ navigation are never out of step.
 
 ## What the editor cannot do yet
 
-- **Moving a page** with descendants. That is a cascade — every descendant's
-  filename changes and every inbound link needs rewriting — and it is not
-  implemented.
-- **Committing and pushing.** Use git.
 - **Editing a `--github` mirror.** That mode is read-only and shows no edit
   controls.
+- **Resolving a body or metadata conflict.** BerryWiki detects one, classifies
+  it and shows you all three sides, but it will not merge the text for you.
+  See [Syncing and Conflicts](Syncing-and-Conflicts).
+
+Two entries that used to sit here have been removed because they are no longer
+true: moving a page with descendants *is* implemented, and committing and
+pushing *are* in-app. See [Roadmap](Roadmap) and
+[Syncing and Conflicts](Syncing-and-Conflicts).

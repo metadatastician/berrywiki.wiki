@@ -29,10 +29,16 @@ diagnostics and a generated `_Sidebar.md` that GitHub renders natively.
 - [Getting Started](Getting-Started) — install it and point it at a wiki.
 - [Page Format](Page-Format) — what the hidden metadata block does.
 - [Editing](Editing) — the zero-JavaScript editor, Save vs Save-draft.
+- [Syncing and Conflicts](Syncing-and-Conflicts) — fetch, fast-forward,
+  push, and the seven kinds of conflict.
 - [Architecture](Architecture) — the thirteen crates and why they are split.
 - [Decisions](Decisions) — the sixteen ADRs, and which two are still open.
+- [Verification](Verification) — what has actually been checked, and what
+  has never been.
 - [Compatibility and Limits](Compatibility-and-Limits) — **read this before
   trusting it with anything important.**
+- [Diagnostics](Diagnostics) — every code `check` can print, and the exit
+  codes.
 - [Roadmap](Roadmap) — what is built, what is not.
 
 ## The core principle
