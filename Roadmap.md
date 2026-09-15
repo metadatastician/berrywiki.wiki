@@ -35,23 +35,41 @@ the summary; that file is authoritative.
 - **Backup and restore** as CLI commands: a git bundle of committed history
   plus drafts and the operation journal.
 - **CherryTree `.ctd` import**, dry-run and apply.
+- **Subtree move.** Moving a page moves its whole subtree: the store cascades
+  every descendant filename, rewrites inbound links and regenerates the
+  sidebar, and sync lands the lot as one commit that never half-applies.
+  **Preview** is a pure dry run that writes nothing; **Move** re-plans against
+  the live graph before applying, so a stale preview can never be applied.
+- **Conflict classification.** Once *you* have started a merge, BerryWiki reads
+  the git index — not the marker-laced working tree — and classifies each
+  clash: sidebar, body, metadata, added-both, deleted-by-either, or opaque.
+  Every clash is shown with all three sides: ancestor, ours, theirs. A merge
+  whose only clash is the generated `_Sidebar.md` can be concluded in place by
+  regenerating it. Page bodies and metadata are **never** merged or unioned on
+  your behalf — that is a deliberate limit, not a missing feature.
+- **Accessibility as a gate.** Fourteen structural rules run over every
+  rendered route in the test suite: heading order, landmarks, a skip link,
+  accessible names, and text alternatives wherever colour or shape alone would
+  carry meaning. Writing the gate found a rendered route that two separate
+  green "every route" tests had both missed.
 
 ## Next
 
-- **Conflict handling** — classifying a conflict and presenting it per page.
-  A conflict is already detected and rendered on a single `/conflicts` page for
-  the whole wiki; what is missing is the per-page view and the experience of
-  resolving one without dropping to git.
-- **Subtree move** — validate, compute every descendant rename, rewrite inbound
-  links, regenerate the sidebar, all as one commit that never half-applies.
+- **Zim import** — the second importer, and the one that actually tests whether
+  the neutral model is a contract rather than one command's internals.
 - **The live GitHub spikes** — see [Compatibility and Limits](Compatibility-and-Limits).
-  Until these run, the compatibility report stays a hypothesis list.
+  Until these run, the compatibility report stays a hypothesis list. This is
+  the honest gap in the project: every GitHub Wiki behaviour BerryWiki relies
+  on is reasoned from documentation and has **not** been tested against a real
+  wiki.
+- **The accessibility walkthrough.** The structural gate above is enforced on
+  every route. The manual half — driving the reader and editor with a screen
+  reader — is written up and has never been run. It needs a human at a browser
+  with NVDA, and no screen-reader claim is made until it has been.
 
 ## Later
 
-Zim import — the second importer, and the one that actually tests whether the
-neutral model is a contract rather than one command's internals. Then
-packaging, and the SPARK proof work on the invariants.
+Packaging, and the SPARK proof work on the invariants.
 
 ## Deliberately parked
 
