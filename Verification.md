@@ -61,8 +61,8 @@ These are the gaps that matter, stated plainly rather than buried:
 - **Token-authenticated clone and push has never been exercised.** This wiki
   is pushed over SSH, so ADR-0002's token path remains a plan. (The other three
   GitHub assumptions — comment stripping, `_Sidebar.md` rendering on every
-  page, and the `--` filename-to-title mapping — *were* confirmed on
-  2026-09-15 by publishing this wiki and reading the rendered HTML back. See
+  page — *were* confirmed on 2026-09-15, while the `--` filename-to-title
+  mapping was partly **refuted** by publishing this wiki and reading the rendered HTML back. See
   [Compatibility and Limits](Compatibility-and-Limits) for the evidence and its
   positive control. `docs/AFFIRMATION.adoc` predates that check and still
   records all four as unverified.)

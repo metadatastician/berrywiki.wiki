@@ -30,7 +30,7 @@ to GitHub and reading the rendered pages back:
 |---|---|
 | HTML comments are stripped from rendered output | **Confirmed.** Neither `<!-- berrywiki` nor `archived: false` appears anywhere in the raw HTML of three sampled pages. |
 | `_Sidebar.md` is rendered as navigation on every page | **Confirmed.** The generated *Notebook* sidebar appears on non-`Home` pages, not just the landing page. |
-| Filenames map to titles the way the flat `--` scheme assumes | **Confirmed.** `Editing--Attachments` renders as *Attachments*, nested under *Editing*. |
+| Filenames map to titles the way the flat `--` scheme assumes | **Refined, and partly refuted.** GitHub substitutes *each* `-` with a space, so `Editing--Attachments` is titled **"Editing  Attachments"** — a literal double space, not a hierarchy. Control: `Getting-Started` titles as "Getting Started". The nesting you see is real but it comes *only* from the generated sidebar. |
 | A fine-grained token can clone and push `<repo>.wiki.git` | **Still unverified.** This wiki is pushed over SSH. The token path in ADR-0002 has not been exercised. |
 
 The check carried its own positive control: the string `0197a1c0-0000-7000-8000`
@@ -38,8 +38,18 @@ The check carried its own positive control: the string `0197a1c0-0000-7000-8000`
 an id in its body text as an example. So the search was capable of finding the
 metadata had it leaked — it found the deliberate occurrence and no others.
 
-The remaining row is not a formality. Until the token path is exercised, the
-authentication design is a plan, not a result.
+Two of those rows are not formalities.
+
+**The title row is a newly measured cost of ADR-0001.** The flat `--` scheme was
+chosen because the native wiki UI cannot show directory hierarchy — that premise
+still holds. What was never checked is what the scheme *looks like* in that UI,
+and the answer is a double-spaced title on every nested page. BerryWiki readers
+see a clean tree; someone reading the same wiki on github.com sees
+"Editing  Attachments". That is a real cost, it was not recorded in ADR-0001,
+and it is the kind of thing only a live wiki could have told us.
+
+**And until the token path is exercised, the authentication design is a plan,
+not a result.**
 
 ## What is not implemented
 
